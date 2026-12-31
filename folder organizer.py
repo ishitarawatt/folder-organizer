@@ -21,8 +21,11 @@ for file in os.listdir(path):
                 os.makedirs(folder_path, exist_ok=True)
 
                 dest = os.path.join(folder_path, file)
-                if os.path.exists(dest):
-                    base, ext = os.path.splitext(file)
-                    dest = os.path.join(folder_path, base + "_1" + ext)
+                base, extension = os.path.splitext(file)
+                number = 1
+                # Count up until the name is free, so no file is ever overwritten
+                while os.path.exists(dest):
+                    dest = os.path.join(folder_path, f"{base}_{number}{extension}")
+                    number += 1
 
                 shutil.move(file_path, dest)
